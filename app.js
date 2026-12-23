@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const MAX_TENTATIVAS = 3, LADO_MAX = 3200, TAM_MAX = 1900000;
 const TEXTO = {
   vazia: 'Não encontrei a ficha. Enquadre a folha inteira.',
-  escura: 'A foto ficou escura. Procure mais luz ou ligue a luz do celular.',
+  escura: 'A foto ficou escura. Procure mais luz ou ligue o flash.',
   foco: 'A foto ficou tremida ou fora de foco. Firme o celular e espere focar.',
   reflexo: 'Há reflexo na folha. Mude um pouco a posição.'
 };

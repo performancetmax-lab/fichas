@@ -1,6 +1,6 @@
 importScripts('config.js', 'fila.js');
-const CACHE = 'fichas-v1';
-const ARQUIVOS = ['./', 'index.html', 'app.js', 'config.js', 'fila.js', 'qualidade.js', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png'];
+const CACHE = 'fichas-v3';
+const ARQUIVOS = ['./', 'index.html', 'app.js', 'config.js', 'fila.js', 'qualidade.js', 'manifest.webmanifest', 'icone2-192.png', 'icone2-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

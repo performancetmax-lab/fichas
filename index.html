@@ -3,53 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1a4a52">
-<title>Fichas TMAX</title>
+<meta name="theme-color" content="#111111">
+<title>Captura de Fichas</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icone-192.png">
+<link rel="icon" href="icone2-192.png">
 <style>
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{font:16px/1.4 Roboto,system-ui,sans-serif;background:#0f2f35;color:#fff;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-header{background:#1a4a52;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-weight:300;font-size:24px;letter-spacing:4px}.logo b{font-weight:300;color:#ff5a5a}
+body{font:16px/1.4 Roboto,'Segoe UI',system-ui,Arial,sans-serif;background:#111;color:#fff;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header{background:#111;border-bottom:5px solid #e63030;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
+.marca{display:flex;align-items:center;gap:12px}.marca svg{height:54px;width:auto;display:block}
+.marca span{font-size:16px;font-weight:800;letter-spacing:1px;line-height:1.2;text-transform:uppercase}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:48px;border-radius:10px;padding:0 16px}
-button:focus-visible,input:focus-visible{outline:3px solid #ffd35c;outline-offset:2px}
-.fila{background:#0f2f35;font-size:15px}.fila.pend{background:#ffd35c;color:#222;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid #1a6fd6;outline-offset:2px}
+.pe button:focus-visible,header button:focus-visible{outline-color:#fff}
+button:disabled{opacity:.5}
+.fila{border:1px solid #fff;font-size:15px;font-weight:600;white-space:nowrap}.fila.pend{background:#fff;color:#c4161c;font-weight:800}
 main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
 #camera{flex:1;min-height:0;position:relative;background:#000;overflow:hidden}
 video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .moldura{position:absolute;inset:16px;margin:auto;aspect-ratio:210/297;max-width:calc(100% - 32px);max-height:calc(100% - 32px);height:100%;border:2px solid #ffffffb0;border-radius:8px;pointer-events:none}
-.pe{padding:12px 16px calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:#0f2f35}
-.pe p{grid-column:1/-1;text-align:center;font-size:15px;color:#d6e6e8}
+.pe{padding:12px 16px calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:#111}
+.pe p{grid-column:1/-1;text-align:center;font-size:15px;color:#e4e4e2}
 #disparo{width:76px;height:76px;border-radius:50%;background:#fff;border:6px solid #e63030;grid-column:2;padding:0}
-#disparo:disabled{opacity:.4}
-#luz{justify-self:end;border:1px solid #ffffff60}#luz[aria-pressed=true]{background:#ffd35c;color:#222}
-.cheio{position:absolute;inset:0;background:#0f2f35;display:flex;flex-direction:column;overflow:auto;padding:20px 16px calc(20px + env(safe-area-inset-bottom));gap:14px}
-.cheio h1{font-size:23px;line-height:1.25}
-#previa{flex:1;min-height:0;object-fit:contain;width:100%;background:#000;border-radius:8px}
-.principal{background:#e63030;font-weight:600;font-size:18px;min-height:56px}
-.secundario{border:1px solid #ffffff70}
-input[type=password]{font:inherit;font-size:24px;letter-spacing:6px;padding:12px;border-radius:10px;border:0;width:100%;color:#111;background:#fff}
-.erro{color:#ffb4b4;min-height:1.4em}
+#luz{justify-self:end;width:56px;height:56px;padding:0;border-radius:50%;border:2px solid #fff;display:grid;place-items:center}#luz[aria-pressed=true]{background:#fff;color:#111;font-weight:700}
+.cheio{position:absolute;inset:0;background:#f4f4f2;color:#111;display:flex;flex-direction:column;overflow:auto;padding:20px 16px calc(20px + env(safe-area-inset-bottom));gap:14px}
+.cheio h1{font-size:23px;line-height:1.25;font-weight:800}
+.cheio button{flex-shrink:0}
+#previa{flex:1;min-height:0;object-fit:contain;width:100%;background:#111;border-radius:10px}
+.principal{background:#d42020;color:#fff;font-weight:700;font-size:18px;min-height:56px}
+.secundario{border:2px solid #111;background:#fff;font-weight:600}
+input[type=password]{font:inherit;font-size:24px;letter-spacing:6px;padding:12px;border-radius:10px;border:2px solid #111;width:100%;color:#111;background:#fff}
+.erro{color:#c4161c;font-weight:600;min-height:1.4em}
 ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
-li{background:#fff;color:#1b2b2e;border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}
-li strong{display:block}li small{color:#48595c;font-size:14px}
-.ok strong{color:#0c6b36}.conferir strong{color:#8a5200}.duplicada strong{color:#1a4a52}.espera strong{color:#a3171c}
-#aviso{position:absolute;left:12px;right:12px;top:12px;padding:14px 16px;border-radius:10px;background:#fff;color:#1b2b2e;box-shadow:0 4px 18px #0008;z-index:5;font-weight:500}
-#aviso.bom{border-left:8px solid #0c6b36}#aviso.atencao{border-left:8px solid #d98500}
+li{background:#fff;border:1px solid #d4d4d0;border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+li strong{display:block;font-size:17px}li small{color:#444;font-size:14px}
+.ok strong{color:#0f7a3d}.conferir strong,.duplicada strong{color:#8f5600}.espera strong{color:#c4161c}
+.ok strong::before{content:"● "}.conferir strong::before,.duplicada strong::before{content:"▲ "}.espera strong::before{content:"■ "}
+#aviso{position:absolute;left:12px;right:12px;top:12px;padding:14px 16px;border-radius:10px;background:#fff;color:#111;border:2px solid #111;box-shadow:0 4px 18px #0008;z-index:5;font-weight:600;overflow-wrap:anywhere}
+#aviso.bom::before{content:"● ";color:#0f7a3d}#aviso.atencao::before{content:"▲ ";color:#a86400}
 </style>
 </head>
 <body>
-<header><div class="logo" aria-label="TMAX">TMA<b>X</b></div><button class="fila" id="abrirLista" hidden></button></header>
+<header><div class="marca"><svg viewBox="0 0 100 98" role="img" aria-label="TMAX"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="square"><path d="M6 6H44M25 6V46"/><path d="M54 46V6L73 34L92 6V46"/><path d="M6 94L24 54L42 94M13 80H35"/></g><rect x="52" y="54" width="40" height="40" fill="#e63030"/><path d="M60 62L84 86M84 62L60 86" stroke="#fff" stroke-width="3" fill="none"/></svg><span>Captura de Fichas</span></div><button class="fila" id="abrirLista" hidden></button></header>
 <main>
   <section id="telaCamera" hidden style="display:flex;flex-direction:column;flex:1;min-height:0">
     <div id="camera"><video id="video" playsinline muted autoplay></video><div class="moldura"></div></div>
     <div class="pe">
       <p id="dica">Título para cima e folha <b>toda preenchida</b></p>
       <button id="disparo" aria-label="Bater a foto" disabled></button>
-      <button id="luz" aria-pressed="false" hidden>Luz</button>
+      <button id="luz" aria-pressed="false" aria-label="Flash" title="Flash" hidden><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M13.5 1.5L4.5 13.5h6L9 22.5l10.5-13h-6.5z" fill="currentColor"/></svg></button>
       <input type="file" id="arquivo" accept="image/*" capture="environment" hidden>
     </div>
   </section>
